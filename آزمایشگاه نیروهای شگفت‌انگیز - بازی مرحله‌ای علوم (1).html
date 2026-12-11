@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>آزمایشگاه نیروهای شگفت‌انگیز | بازی مرحله‌ای علوم چهارم</title>
+  <style>
+    /* =========================================================================
+       1. SELF-CONTAINED MODERN DESIGN SYSTEM (ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================= */
+    :root {
+      --bg-deep: #070b14;
+      --bg-mid: #11192e;
+      --card-bg: rgba(15, 23, 42, 0.88);
+      --card-sub: rgba(255, 255, 255, 0.06);
+      --border-light: rgba(255, 255, 255, 0.13);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-amber: #fbbf24;
+      --accent-orange: #f97316;
+      --accent-emerald: #10b981;
+      --accent-sky: #38bdf8;
+      --accent-rose: #f43f5e;
+      --accent-indigo: #6366f1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #1e1b4b 0%, var(--bg-deep) 55%, #0b1120 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Glass Cards */
+    .panel {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .sub-panel {
+      background: var(--card-sub);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+    }
+
+    /* Sticky Top Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 13, 24, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 10px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fbbf24, #f97316, #f43f5e);
+      color: #090d16;
+      font-size: 22px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.4);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #c7d2fe;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease, background 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #fff;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      color: #090d16;
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.35);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.07);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #34d399, #059669);
+      color: #04130d;
+    }
+
+    .btn-indigo {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-save-perm {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #04131f;
+      font-size: 12px;
+      padding: 8px 12px;
+    }
+
+    /* HUD Badges */
+    .hud-pill {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-radius: 12px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Start Screen Grid */
+    .start-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding: 20px 0 32px;
+    }
+
+    @media (min-width: 960px) {
+      .start-grid {
+        grid-template-columns: 1.25fr 0.95fr;
+        padding: 28px 0 40px;
+      }
+    }
+
+    .hero-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .tag-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 800;
+      width: fit-content;
+    }
+
+    .hero-title {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.35;
+      color: #fff;
+    }
+
+    @media (min-width: 640px) {
+      .hero-title {
+        font-size: 32px;
+      }
+    }
+
+    .hero-gradient {
+      background: linear-gradient(90deg, #fbbf24, #fb923c, #f43f5e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .stage-preview-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .stage-preview-list {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .stage-mini-box {
+      padding: 10px 8px;
+      text-align: center;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stage-mini-num {
+      font-size: 17px;
+      font-weight: 900;
+      color: #fbbf24;
+    }
+
+    .stage-mini-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: #c7d2fe;
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      border-radius: 14px;
+      background: rgba(9, 13, 24, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .form-input:focus {
+      border-color: #fbbf24;
+    }
+
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .avatar-btn {
+      padding: 10px;
+      border-radius: 14px;
+      font-size: 24px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .avatar-btn.active {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: #fbbf24;
+    }
+
+    /* Game Workspace */
+    .game-wrap {
+      padding: 16px 0 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stepper-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .stepper-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .step-btn {
+      padding: 9px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .step-btn.current {
+      background: #4f46e5;
+      border-color: #a5b4fc;
+      color: #fff;
+    }
+
+    .step-btn.done {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
+    }
+
+    .step-btn.locked {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Two-Column Lab Layout */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 980px) {
+      .lab-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+    }
+
+    /* Centered 3D-Projected Canvas Viewport */
+    .viewport-shell {
+      position: relative;
+      width: 100%;
+      height: 310px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #1e293b 0%, #060913 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    @media (min-width: 640px) {
+      .viewport-shell {
+        height: 380px;
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .viewport-shell {
+        height: 420px;
+      }
+    }
+
+    #physics-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .vp-top-bar {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      left: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .vp-badge {
+      pointer-events: auto;
+      background: rgba(9, 13, 24, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vp-bottom-bar {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      left: 10px;
+      background: rgba(9, 13, 24, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    /* Cause & Effect Immediate Box */
+    .outcome-card {
+      padding: 14px 16px;
+      border-right: 4px solid #fbbf24;
+      margin-top: 12px;
+    }
+
+    /* Action Buttons inside Stage */
+    .exp-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .exp-grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .exp-card-btn {
+      text-align: right;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s;
+    }
+
+    .exp-card-btn:hover {
+      background: rgba(99, 102, 241, 0.22);
+      border-color: rgba(165, 180, 252, 0.5);
+    }
+
+    .exp-card-btn:active {
+      transform: scale(0.98);
+    }
+
+    .exp-card-title {
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 2px;
+    }
+
+    .exp-card-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    /* Range Slider */
+    input[type="range"].range-bar {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.28);
+      outline: none;
+    }
+
+    input[type="range"].range-bar::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      border: 2px solid #fff;
+      cursor: pointer;
+    }
+
+    /* Questions Section */
+    .q-option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(9, 13, 24, 0.78);
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 7px;
+      transition: background 0.14s, border-color 0.14s;
+    }
+
+    .q-option-btn:hover:not(:disabled) {
+      background: rgba(99, 102, 241, 0.22);
+    }
+
+    .q-option-btn.selected {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: #fbbf24;
+      color: #fde68a;
+    }
+
+    .q-option-btn.correct {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: #34d399;
+      color: #a7f3d0;
+    }
+
+    .q-option-btn.wrong {
+      background: rgba(244, 63, 94, 0.25);
+      border-color: #fb7185;
+      color: #fecdd3;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 8, 17, 0.84);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 640px;
+      padding: 22px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    /* Toast Notification */
+    .toast-stack {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      width: 92%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      padding: 11px 15px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: opacity 0.25s ease;
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .panel, .sub-panel {
+        background: #fff !important;
+        color: #000 !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Container (Replaces alert/confirm) -->
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <!-- Top Header -->
+  <header class="app-header no-print">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div>
+          <div class="brand-title">آزمایشگاه نیروهای شگفت‌انگیز</div>
+          <div class="brand-sub">بازی سه‌بعدی و مرحله‌ای علوم • بدون انقضا و قابل اجرا در موبایل و کامپیوتر</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Permanent Self-Save Button so file never gets lost -->
+        <button type="button" onclick="downloadSelfHtmlFile()" class="btn btn-save-perm" title="ذخیره دائمی فایل بازی روی گوشی یا کامپیوتر">
+          💾 ذخیره فایل دائمی (index.html)
+        </button>
+
+        <!-- Active HUD -->
+        <div id="hud-wrap" class="hidden" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span class="hud-pill">🏆 امتیاز: <strong id="hud-score" style="color:#fbbf24;">۰</strong></span>
+          <span class="hud-pill">📍 مرحله: <strong id="hud-step" style="color:#34d399;">۱ از ۵</strong></span>
+          <button type="button" onclick="openReportModal()" class="btn btn-emerald" style="padding:8px 12px; font-size:12px;">
+            کارنامه و برنده 📊
+          </button>
+        </div>
+
+        <button type="button" id="btn-open-archive" onclick="openArchiveModal()" class="btn btn-ghost" style="padding:8px 12px; font-size:12px;">
+          📁 نتایج ثبت‌شده (<span id="archive-count">۰</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== START / REGISTRATION SCREEN ==================== -->
+    <section id="screen-start" class="start-grid">
+      <div class="panel hero-card">
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="tag-badge">🧭 مطابق کتاب درسی علوم • ۵ مرحله ترتیبی + آزمایش + پرسش</div>
+          <h1 class="hero-title">
+            وارد آزمایشگاه سه‌بعدی نیروها شو،
+            <span class="hero-gradient">نیرو را روی اجسام آزمایش کن</span>
+            و قهرمان علوم شو!
+          </h1>
+          <p style="font-size:14px; color:#cbd5e1;">
+            در این بازی مرحله به مرحله پیش می‌روید:
+            ابتدا <strong>شروع حرکت و هل دادن یا کشیدن</strong>، سپس <strong>توقف جسم متحرک</strong>، بعد <strong>تند و کند شدن سرعت، تغییر جهت و تغییر شکل</strong>، سپس <strong>نیروی هم‌جهت، مخالف و نیروی خالص</strong> و در پایان <strong>کاوشگری قرقره و چهارچرخه</strong>.
+            پس از انجام آزمایش هر مرحله، پرسش‌های همان مرحله باز می‌شوند و کارنامه نهایی شما برای ارسال به معلم آماده می‌شود.
+          </p>
+        </div>
+
+        <div class="stage-preview-list">
+          <div class="stage-mini-box">
+            <div class="stage-mini-num">۱</div>
+            <div class="stage-mini-lbl">شروع حرکت</div>
+          </div>
+          <div class="stage-mini-box">
+            <div class="stage-mini-num">۲</div>
+            <div class="stage-mini-lbl">توقف جسم</div>
+          </div>
+          <div class="stage-mini-box">
+            <div class="stage-mini-num">۳</div>
+            <div class="stage-mini-lbl">سرعت، جهت، شکل</div>
+          </div>
+          <div class="stage-mini-box">
+            <div class="stage-mini-num">۴</div>
+            <div class="stage-mini-lbl">نیروی خالص</div>
+          </div>
+          <div class="stage-mini-box">
+            <div class="stage-mini-num">۵</div>
+            <div class="stage-mini-lbl">قرقره و چرخ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel hero-card">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+            <h2 style="font-size:19px; font-weight:900;">ورود دانش‌آموز به آزمایشگاه</h2>
+            <span style="font-size:24px;">🚀</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inp-name">نام و نام خانوادگی دانش‌آموز *</label>
+            <input id="inp-name" class="form-input" type="text" placeholder="مثلاً: زهرا کریمی" />
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;" class="form-group">
+            <div>
+              <label class="form-label" for="inp-grade">پایه تحصیلی</label>
+              <select id="inp-grade" class="form-input">
+                <option value="پایه چهارم" selected>پایه چهارم</option>
+                <option value="پایه پنجم">پایه پنجم</option>
+                <option value="پایه ششم">پایه ششم</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="inp-group">نام گروه یا کلاس</label>
+              <input id="inp-group" class="form-input" type="text" placeholder="مثلاً: کلاس چهارم الف" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">نشان کاوشگر خود را انتخاب کنید</span>
+            <div class="avatar-grid" id="avatar-box">
+              <button type="button" class="avatar-btn active" data-av="🦁">🦁</button>
+              <button type="button" class="avatar-btn" data-av="🦅">🦅</button>
+              <button type="button" class="avatar-btn" data-av="🤖">🤖</button>
+              <button type="button" class="avatar-btn" data-av="🌟">🌟</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" onclick="beginGame()" class="btn btn-primary" style="width:100%; padding:14px; font-size:15px;">
+          شروع بازی از مرحله اول ⚡
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SEQUENTIAL 5-STAGE GAME SCREEN ==================== -->
+    <section id="screen-game" class="game-wrap hidden">
+
+      <!-- Player Banner & 5-Step Progress -->
+      <div class="panel" style="padding:14px 16px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="player-av" style="font-size:26px; width:42px; height:42px; border-radius:14px; background:rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center;">🦁</span>
+            <div>
+              <div style="font-size:14px; font-weight:900;">
+                <span id="player-name">نام دانش‌آموز</span>
+                <span id="player-grade" style="font-size:11px; background:rgba(99,102,241,0.3); color:#c7d2fe; padding:2px 8px; border-radius:999px; margin-right:6px;">پایه چهارم</span>
+              </div>
+              <div id="player-group" style="font-size:11px; color:#94a3b8;">گروه: -</div>
+            </div>
+          </div>
+
+          <div id="player-rank-pill" style="padding:6px 12px; border-radius:12px; background:rgba(251,191,36,0.15); border:1px solid rgba(251,191,36,0.35); color:#fde68a; font-size:12px; font-weight:800;">
+            🌟 کاوشگر در حال پیشروی
+          </div>
+        </div>
+
+        <div id="stepper-bar" class="stepper-grid"></div>
+      </div>
+
+      <!-- Main Lab Grid: Left Visual Stage + Right Controls & Questions -->
+      <div class="lab-grid">
+
+        <!-- Visual 3D-Projected Stage + Immediate Cause-Effect -->
+        <div>
+          <div class="viewport-shell" id="viewport-shell">
+            <canvas id="physics-canvas"></canvas>
+
+            <div class="vp-top-bar">
+              <div class="vp-badge">
+                <span style="background:rgba(16,185,129,0.25); color:#6ee7b7; padding:1px 6px; border-radius:6px; font-size:10px;">3D Lab</span>
+                <span id="vp-stage-label">مرحله ۱: شروع حرکت</span>
+              </div>
+              <div style="display:flex; gap:6px; pointer-events:auto;">
+                <button type="button" onclick="toggleCameraTilt()" class="vp-badge" style="cursor:pointer;">📷 تغییر زاویه</button>
+                <button type="button" onclick="resetVisualScene()" class="vp-badge" style="color:#fbbf24; cursor:pointer;">🔄 ریست</button>
+              </div>
+            </div>
+
+            <div class="vp-bottom-bar">
+              <div><span style="color:#94a3b8;">وضعیت جسم: </span><strong id="tel-state" style="color:#34d399;">ساکن در مرکز</strong></div>
+              <div><span style="color:#94a3b8;">نیروی خالص: </span><strong id="tel-net" style="color:#fbbf24;">۰ واحد</strong></div>
+            </div>
+          </div>
+
+          <!-- Immediate Cause-Effect Explanation Box -->
+          <div class="panel outcome-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:4px;">
+              <span style="font-size:12px; font-weight:900; color:#fbbf24;">🔍 چه اتفاقی افتاد و چرا؟</span>
+              <span id="outcome-badge" style="font-size:11px; font-weight:800; padding:2px 8px; border-radius:8px; background:rgba(99,102,241,0.25); color:#c7d2fe;">آماده آزمایش</span>
+            </div>
+            <p id="outcome-text" style="font-size:13px; color:#f1f5f9;">
+              یکی از دکمه‌های آزمایش مرحله را بزنید تا حرکت سه‌بعدی اجسام و بردار نیرو را ببینید و توضیح علمی آن را بخوانید.
+            </p>
+          </div>
+        </div>
+
+        <!-- Stage Controls + Post-Experiment Questions + Next Stage Button -->
+        <div style="display:flex; flex-direction:column; gap:14px;">
+
+          <!-- Hands-On Experiment Panel -->
+          <div class="panel" style="padding:18px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
+              <div>
+                <div id="stage-kicker" style="font-size:11px; font-weight:800; color:#fbbf24;">مرحله ۱ از ۵</div>
+                <h2 id="stage-heading" style="font-size:18px; font-weight:900;">شروع حرکت و هل دادن یا کشیدن</h2>
+              </div>
+              <span id="exp-done-pill" style="font-size:11px; font-weight:800; padding:5px 10px; border-radius:10px; background:rgba(255,255,255,0.08); color:#cbd5e1;">
+                آزمایش انجام نشده
+              </span>
+            </div>
+
+            <p id="stage-desc" style="font-size:13px; color:#cbd5e1; margin-bottom:14px;"></p>
+
+            <div id="stage-controls"></div>
+          </div>
+
+          <!-- Post-Experiment Questions Panel -->
+          <div class="panel" style="padding:18px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <h3 style="font-size:15px; font-weight:900;">❓ سوالات این مرحله (پس از آزمایش)</h3>
+              <span id="q-progress-lbl" style="font-size:12px; font-weight:800; color:#c7d2fe;">۰ از ۰</span>
+            </div>
+
+            <div id="q-locked-msg" class="sub-panel" style="padding:16px; text-align:center;">
+              <div style="font-size:24px; margin-bottom:4px;">🔒</div>
+              <div style="font-size:13px; font-weight:800; color:#fde68a;">ابتدا آزمایش این مرحله را انجام دهید</div>
+              <div style="font-size:11px; color:#94a3b8; margin-top:4px;">
+                پس از اجرای آزمایش در بخش بالا، پرسش‌های این مرحله باز می‌شوند تا پاسخ دهید و امتیاز بگیرید.
+              </div>
+            </div>
+
+            <div id="q-unlocked-list" class="hidden" style="display:flex; flex-direction:column; gap:12px;"></div>
+          </div>
+
+          <!-- Navigation Footer -->
+          <div class="panel" style="padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+            <button type="button" id="btn-prev" onclick="loadStage(appState.stageIdx - 1)" class="btn btn-ghost">
+              → مرحله قبلی
+            </button>
+            <button type="button" id="btn-next" onclick="handleNextStage()" class="btn btn-primary" style="flex:1;">
+              مرحله بعدی ←
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FINAL REPORT & WINNER MODAL ==================== -->
+  <div id="modal-report" class="modal-backdrop hidden">
+    <div class="panel modal-card">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.12); padding-bottom:12px; margin-bottom:14px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span id="rep-trophy" style="font-size:36px;">🏆</span>
+          <div>
+            <div id="rep-winner-heading" style="font-size:18px; font-weight:900; color:#fbbf24;">قهرمان نیرو</div>
+            <div id="rep-winner-sub" style="font-size:12px; color:#cbd5e1;">گزارش نهایی عملکرد دانش‌آموز</div>
+          </div>
+        </div>
+        <button type="button" onclick="closeReportModal()" class="no-print btn btn-ghost" style="padding:6px 10px;">✕</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; text-align:center; margin-bottom:12px;">
+        <div class="sub-panel" style="padding:10px;">
+          <div style="font-size:11px; color:#94a3b8;">دانش‌آموز</div>
+          <div id="rep-name" style="font-size:13px; font-weight:900;">-</div>
+        </div>
+        <div class="sub-panel" style="padding:10px;">
+          <div style="font-size:11px; color:#94a3b8;">امتیاز کل</div>
+          <div id="rep-score" style="font-size:16px; font-weight:900; color:#fbbf24;">۰</div>
+        </div>
+        <div class="sub-panel" style="padding:10px;">
+          <div style="font-size:11px; color:#94a3b8;">دقت پاسخ‌ها</div>
+          <div id="rep-acc" style="font-size:14px; font-weight:900; color:#34d399;">۰٪</div>
+        </div>
+      </div>
+
+      <textarea id="rep-box" rows="8" readonly class="form-input" style="font-size:12px; line-height:1.7; margin-bottom:12px;"></textarea>
+
+      <div class="no-print" style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button type="button" onclick="copyReportToClipboard()" class="btn btn-indigo" style="flex:1;">
+          📋 کپی گزارش برای ارسال به معلم
+        </button>
+        <button type="button" onclick="downloadReportFile()" class="btn btn-emerald" style="flex:1;">
+          💾 دانلود کارنامه (.txt)
+        </button>
+        <button type="button" onclick="window.print()" class="btn btn-ghost">
+          🖨️ چاپ
+        </button>
+        <button type="button" onclick="startAnotherStudent()" class="btn btn-primary" style="width:100%;">
+          شروع بازی برای دانش‌آموز بعدی 🔄
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SAVED LEADERBOARD / ARCHIVE MODAL ==================== -->
+  <div id="modal-archive" class="modal-backdrop hidden">
+    <div class="panel modal-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.12); padding-bottom:12px; margin-bottom:12px;">
+        <h3 style="font-size:16px; font-weight:900;">🏆 جدول امتیازات و کارنامه‌های ثبت‌شده</h3>
+        <button type="button" onclick="closeArchiveModal()" class="btn btn-ghost" style="padding:6px 10px;">✕</button>
+      </div>
+      <div id="archive-list-wrap" style="display:flex; flex-direction:column; gap:8px; max-height:300px; overflow-y:auto; margin-bottom:12px;"></div>
+      <div style="display:flex; justify-content:space-between; border-top:1px solid rgba(255,255,255,0.12); padding-top:10px;">
+        <button type="button" onclick="clearSavedReports()" class="btn btn-ghost" style="color:#fda4af; font-size:12px;">🗑️ پاک کردن فهرست</button>
+        <button type="button" onclick="closeArchiveModal()" class="btn btn-indigo" style="font-size:12px;">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. CURRICULUM STAGES DATA (BASED ON PROVIDED SCIENCE PDF PAGES 40-46)
+       ========================================================================= */
+    const STAGES_DB = [
+      {
+        id: 'stage_1',
+        shortTitle: '۱. شروع حرکت',
+        title: 'شروع حرکت و هل دادن یا کشیدن',
+        desc: 'وقتی به توپ ساکن ضربه می‌زنیم یا جسمی را می‌کشیم، به آن نیرو وارد می‌کنیم. آزمایش‌های زیر را اجرا کنید تا شروع حرکت را ببینید.',
+        expPts: 15,
+        questions: [
+          {
+            id: 'q1_1',
+            q: 'وقتی توپ روی زمین ساکن است، چه زمانی شروع به حرکت می‌کند؟',
+            opts: [
+              'وقتی با ضربه پا یا دست به آن نیرو وارد شود',
+              'وقتی فقط در کنار آن بایستیم بدون اینکه نیرو وارد کنیم'
+            ],
+            ans: 0,
+            pts: 20,
+            why: 'درست است! تا زمانی که به جسم ساکن نیرویی وارد نشود، حرکت نخواهد کرد.'
+          },
+          {
+            id: 'q1_2',
+            q: 'در فعالیت‌های روزانه «بلند کردن کیف از روی زمین» و «بستن در کشوی میز» به ترتیب چه عملی انجام می‌شود؟',
+            opts: [
+              'کشیدن به بالا و هل دادن (فشار دادن)',
+              'هیچ‌کدام نیازی به وارد کردن نیرو ندارند'
+            ],
+            ans: 0,
+            pts: 20,
+            why: 'آفرین! هل دادن یا کشیدن معادل وارد کردن یا اعمال نیرو بر جسم است.'
+          }
+        ]
+      },
+      {
+        id: 'stage_2',
+        shortTitle: '۲. توقف جسم',
+        title: 'توقف جسم در حال حرکت با نیروی مخالف',
+        desc: 'ابتدا توپ را به حرکت درآورید و سپس نیروی توقف (مانند گرفتن توپ توسط دروازه‌بان یا ترمز) را اعمال کنید.',
+        expPts: 15,
+        questions: [
+          {
+            id: 'q2_1',
+            q: 'وقتی توپی در حال حرکت است و دروازه‌بان آن را می‌گیرد و متوقف می‌کند، چه نتیجه‌ای می‌گیریم؟',
+            opts: [
+              'نیرویی از طرف دست دروازه‌بان در خلاف جهت حرکت توپ وارد شده و آن را متوقف کرده است',
+              'توپ بدون هیچ نیرویی خودبه‌خود تصمیم گرفته بایستد'
+            ],
+            ans: 0,
+            pts: 20,
+            why: 'بسیار عالی! وقتی حرکت جسم تغییر می‌کند (مثلاً متوقف می‌شود)، حتماً نیرویی سبب آن شده است.'
+          }
+        ]
+      },
+      {
+        id: 'stage_3',
+        shortTitle: '۳. سرعت، جهت، شکل',
+        title: 'تند شدن، کند شدن، تغییر جهت و تغییر شکل',
+        desc: 'یکی از چهار حالت زیر را روی توپ یا جسم نرم آزمایش کنید تا اثرهای مختلف نیرو را در صحنه ببینید.',
+        expPts: 15,
+        questions: [
+          {
+            id: 'q3_1',
+            q: 'اگر به توپ در حال حرکت، نیرویی در همان جهت حرکتش وارد کنیم چه تغییری در سرعت آن رخ می‌دهد؟',
+            opts: [
+              'سرعت حرکت توپ بیشتر (تندتر) می‌شود',
+              'توپ کاملاً متوقف می‌شود'
+            ],
+            ans: 0,
+            pts: 20,
+            why: 'دقیق است! نیروی هم‌جهت با حرکت باعث تند شدن حرکت جسم می‌شود.'
+          },
+          {
+            id: 'q3_2',
+            q: 'ضربه زدن به توپ تنیس با راکت و فشردن خمیر بازی نشان‌دهنده کدام آثار نیرو هستند؟',
+            opts: [
+              'تغییر جهت حرکت و تغییر شکل جسم',
+              'هیچ اثری بر توپ و خمیر ندارند'
+            ],
+            ans: 0,
+            pts: 20,
+            why: 'آفرین! وارد کردن نیرو می‌تواند سبب تغییر جهت حرکت و تغییر شکل جسم نیز بشود.'
+          }
+        ]
+      },
+      {
+        id: 'stage_4',
+        shortTitle: '۴. نیروی خالص',
+        title: 'نیروی هم‌جهت، مخالف و محاسبه نیروی خالص',
+        desc: 'مانند هل دادن خودروی خاموش با دو نفر یا بازی طناب‌کشی، دو نیرو را تنظیم و روی توپ اعمال کنید.',
+        expPts: 20,
+        questions: [
+          {
+            id: 'q4_1',
+            q: 'در بازی طناب‌کشی، در چه حالتی با وجود اینکه هر دو گروه طناب را می‌کشند، طناب حرکت نمی‌کند؟',
+            opts: [
+              'وقتی نیروی دو گروه برابر و در دو جهت مخالف باشد و اثر هم را خنثی کنند',
+              'وقتی یک گروه خیلی قوی‌تر از گروه دیگر باشد'
+            ],
+            ans: 0,
+            pts: 20,
+            why: 'آفرین! نیروهای مخالف و برابر اثر همدیگر را خنثی می‌کنند و نیروی خالص صفر می‌شود.'
+          },
+          {
+            id: 'q4_2',
+            q: 'اگر دو دوست یک جسم سنگین را در یک جهت هل دهند، چرا جسم راحت‌تر و سریع‌تر حرکت می‌کند؟',
+            opts: [
+              'چون نیروها در یک جهت اثر هم را خنثی نمی‌کنند و نیروی خالص بیشتری ایجاد می‌شود',
+              'چون نیروها اثر هم را خنثی می‌کنند'
+            ],
+            ans: 0,
+            pts: 20,
+            why: 'عالی! نیروهای هم‌جهت با هم جمع می‌شوند و نیروی خالص بزرگ‌تری به جسم وارد می‌کنند.'
+          }
+        ]
+      },
+      {
+        id: 'stage_5',
+        shortTitle: '۵. قرقره و چرخ',
+        title: 'کاوشگری قرقره و چهارچرخه (صفحه ۴۶ کتاب)',
+        desc: 'وزنه‌های کفه (۱) و کفه (۲) را انتخاب کنید (۱۰۰، ۲۰۰ یا ۴۰۰ گرم) و چهارچرخه را رها کنید تا جهت حرکت را ببینید.',
+        expPts: 20,
+        questions: [
+          {
+            id: 'q5_1',
+            q: 'اگر در کفه شماره (۱) وزنه ۴۰۰ گرمی و در کفه شماره (۲) وزنه ۱۰۰ گرمی قرار دهیم، چهارچرخه چه وضعیتی پیدا می‌کند؟',
+            opts: [
+              'به سمت وزنه سنگین‌تر (کفه شماره ۱) حرکت می‌کند',
+              'در وسط میز ثابت می‌ماند'
+            ],
+            ans: 0,
+            pts: 25,
+            why: 'درست است! چهارچرخه به سمت کفه‌ای حرکت می‌کند که وزنه سنگین‌تر و نیروی کشش بیشتری دارد.'
+          },
+          {
+            id: 'q5_2',
+            q: 'در آزمایش قرقره با وزنه‌های ۱۰۰ گرمی در هر دو کفه، آیا به چهارچرخه نیرو وارد می‌شود و چرا حرکت نمی‌کند؟',
+            opts: [
+              'بله نیرو وارد می‌شود، اما چون دو نیروی مخالف برابرند اثر هم را خنثی می‌کنند',
+              'خیر، هیچ نیرویی از طرف نخ‌ها وارد نمی‌شود'
+            ],
+            ans: 0,
+            pts: 25,
+            why: 'فوق‌العاده! در این حالت به چهارچرخه نیرو وارد می‌شود اما نیروهای برابر و مخالف هم را خنثی می‌کنند.'
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'force_lab_standalone_reports_v2';
+
+    /* =========================================================================
+       2. APP STATE & STRICT ANTI-FARMING SCORING
+       ========================================================================= */
+    const appState = {
+      name: '',
+      grade: 'پایه چهارم',
+      group: '',
+      avatar: '🦁',
+      stageIdx: 0,
+      score: 0,
+      rightCount: 0,
+      wrongCount: 0,
+      expCompleted: {},      // stageIdx -> true
+      selectedChoice: {},    // qId -> optionIndex
+      gradedQuestions: {}    // qId -> { chosen, ok }
+    };
+
+    function toPersianDigits(val) {
+      const nums = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(val).replace(/\d/g, d => nums[Number(d)]);
+    }
+
+    function showToast(text, type = 'info') {
+      const stack = document.getElementById('toast-stack');
+      const div = document.createElement('div');
+      const bgMap = {
+        success: 'background: rgba(5, 150, 105, 0.96); color: #fff;',
+        warning: 'background: rgba(245, 158, 11, 0.96); color: #090d16;',
+        error: 'background: rgba(225, 29, 72, 0.96); color: #fff;',
+        info: 'background: rgba(67, 56, 202, 0.96); color: #fff;'
+      };
+      div.className = 'toast-item';
+      div.style.cssText = bgMap[type] || bgMap.info;
+      div.textContent = text;
+      stack.appendChild(div);
+      setTimeout(() => {
+        div.style.opacity = '0';
+        setTimeout(() => div.remove(), 260);
+      }, 2700);
+    }
+
+    function awardOneTimePoints(pts, label) {
+      appState.score += pts;
+      updateHud();
+      showToast(`+${toPersianDigits(pts)} امتیاز: ${label}`, 'success');
+    }
+
+    function getChampionBadge(score) {
+      if (score >= 190) return { title: 'قهرمان طلایی نیرو', pill: '👑 قهرمان طلایی', trophy: '🏆' };
+      if (score >= 120) return { title: 'برنده کاوشگر علوم', pill: '🥇 برنده کاوشگر', trophy: '🥇' };
+      if (score >= 60) return { title: 'کاوشگر پویا', pill: '🥈 کاوشگر پویا', trophy: '🥈' };
+      return { title: 'کاوشگر تازه‌کار', pill: '🌟 در حال یادگیری', trophy: '🌟' };
+    }
+
+    function updateHud() {
+      document.getElementById('hud-score').textContent = toPersianDigits(appState.score);
+      document.getElementById('hud-step').textContent = `${toPersianDigits(appState.stageIdx + 1)} از ${toPersianDigits(STAGES_DB.length)}`;
+      document.getElementById('player-rank-pill').textContent = getChampionBadge(appState.score).pill;
+    }
+
+    function setOutcome(badge, message) {
+      document.getElementById('outcome-badge').textContent = badge;
+      document.getElementById('outcome-text').textContent = message;
+    }
+
+    function setTelemetry(motion, net) {
+      document.getElementById('tel-state').textContent = motion;
+      document.getElementById('tel-net').textContent = net;
+    }
+
+    /* =========================================================================
+       3. PERMANENT SELF-SAVE HTML FUNCTION (SOLVES EXPIRATION ON ANDROID/PC)
+       ========================================================================= */
+    function downloadSelfHtmlFile() {
+      try {
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'index.html';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        showToast('فایل دائمی index.html ذخیره شد! می‌توانید آن را در گروه بفرستید یا در GitHub/Netlify لینک کنید.', 'success');
+      } catch (err) {
+        showToast('برای ذخیره دائمی، از منوی مرورگر گزینه Download / بارگیری صفحه را بزنید.', 'info');
+      }
+    }
+
+    /* =========================================================================
+       4. REGISTRATION & SEQUENTIAL STEPPER LOGIC
+       ========================================================================= */
+    function bindAvatarButtons() {
+      document.querySelectorAll('#avatar-box .avatar-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#avatar-box .avatar-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          appState.avatar = btn.dataset.av;
+        });
+      });
+    }
+
+    function beginGame() {
+      const nameVal = document.getElementById('inp-name').value.trim();
+      if (!nameVal) {
+        showToast('لطفاً ابتدا نام و نام خانوادگی را وارد کنید.', 'warning');
+        return;
+      }
+
+      appState.name = nameVal;
+      appState.grade = document.getElementById('inp-grade').value;
+      appState.group = document.getElementById('inp-group').value.trim() || 'گروه آزاد';
+      appState.stageIdx = 0;
+      appState.score = 0;
+      appState.rightCount = 0;
+      appState.wrongCount = 0;
+      appState.expCompleted = {};
+      appState.selectedChoice = {};
+      appState.gradedQuestions = {};
+
+      document.getElementById('player-av').textContent = appState.avatar;
+      document.getElementById('player-name').textContent = appState.name;
+      document.getElementById('player-grade').textContent = appState.grade;
+      document.getElementById('player-group').textContent = `گروه / کلاس: ${appState.group}`;
+
+      document.getElementById('screen-start').classList.add('hidden');
+      document.getElementById('screen-game').classList.remove('hidden');
+      document.getElementById('hud-wrap').classList.remove('hidden');
+      document.getElementById('btn-open-archive').classList.add('hidden');
+
+      updateHud();
+      initPhysicsCanvas();
+      loadStage(0);
+    }
+
+    function startAnotherStudent() {
+      closeReportModal();
+      document.getElementById('screen-game').classList.add('hidden');
+      document.getElementById('screen-start').classList.remove('hidden');
+      document.getElementById('hud-wrap').classList.add('hidden');
+      document.getElementById('btn-open-archive').classList.remove('hidden');
+      updateArchiveCount();
+    }
+
+    function renderStepperBar() {
+      const bar = document.getElementById('stepper-bar');
+      bar.innerHTML = '';
+
+      STAGES_DB.forEach((st, idx) => {
+        const isCurrent = idx === appState.stageIdx;
+        const isDone = Boolean(appState.expCompleted[idx]);
+        const unlocked = idx === 0 || Boolean(appState.expCompleted[idx - 1]) || isDone;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'step-btn' + (isCurrent ? ' current' : (isDone ? ' done' : (!unlocked ? ' locked' : '')));
+        btn.innerHTML = `<span>${st.shortTitle}</span><span>${isDone ? '✅' : (unlocked ? '•' : '🔒')}</span>`;
+        btn.addEventListener('click', () => {
+          if (!unlocked) {
+            showToast('ابتدا آزمایش مرحله قبلی را انجام دهید تا این مرحله باز شود.', 'warning');
+            return;
+          }
+          loadStage(idx);
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function loadStage(idx) {
+      if (idx < 0 || idx >= STAGES_DB.length) return;
+      appState.stageIdx = idx;
+      const st = STAGES_DB[idx];
+
+      updateHud();
+      renderStepperBar();
+
+      document.getElementById('stage-kicker').textContent = `مرحله ${toPersianDigits(idx + 1)} از ${toPersianDigits(STAGES_DB.length)}`;
+      document.getElementById('stage-heading').textContent = st.title;
+      document.getElementById('vp-stage-label').textContent = st.shortTitle;
+      document.getElementById('stage-desc').textContent = st.desc;
+
+      document.getElementById('btn-prev').disabled = idx === 0;
+      document.getElementById('btn-next').textContent =
+        idx === STAGES_DB.length - 1 ? 'پایان مراحل و مشاهده کارنامه 🏆' : 'مرحله بعدی ←';
+
+      sim.mode = idx === 4 ? 'pulley' : (idx === 2 ? 'effects3' : 'ball');
+      resetVisualScene();
+      renderStageControls(idx);
+      renderStageQuestions(idx);
+    }
+
+    function markExperimentDone(idx, badge, explanation) {
+      setOutcome(badge, explanation);
+      if (!appState.expCompleted[idx]) {
+        appState.expCompleted[idx] = true;
+        awardOneTimePoints(STAGES_DB[idx].expPts, `انجام آزمایش «${STAGES_DB[idx].shortTitle}»`);
+        renderStepperBar();
+        renderStageQuestions(idx);
+      }
+    }
+
+    /* =========================================================================
+       5. HANDS-ON CONTROLS FOR EACH OF THE 5 STAGES
+       ========================================================================= */
+    function renderStageControls(idx) {
+      const box = document.getElementById('stage-controls');
+      box.innerHTML = '';
+
+      if (idx === 0) {
+        box.innerHTML = `
+          <div class="exp-grid-2">
+            <button type="button" class="exp-card-btn" onclick="doStage1Kick()">
+              <div class="exp-card-title" style="color:#34d399;">⚽ شوت کردن / هل دادن توپ ساکن</div>
+              <div class="exp-card-sub">وارد کردن نیرو در جهت جلو و شروع حرکت</div>
+            </button>
+            <button type="button" class="exp-card-btn" onclick="doStage1Pull()">
+              <div class="exp-card-title" style="color:#38bdf8;">🪢 کشیدن جعبه / کیف به سمت خود</div>
+              <div class="exp-card-sub">اعمال نیروی کشش روی جسم ساکن</div>
+            </button>
+          </div>
+        `;
+      } else if (idx === 1) {
+        box.innerHTML = `
+          <div class="exp-grid-2">
+            <button type="button" class="exp-card-btn" onclick="doStage2Launch()">
+              <div class="exp-card-title" style="color:#fbbf24;">▶️ ۱. به حرکت درآوردن توپ</div>
+              <div class="exp-card-sub">ابتدا توپ را در مسیر حرکت قرار دهید</div>
+            </button>
+            <button type="button" class="exp-card-btn" onclick="doStage2Stop()">
+              <div class="exp-card-title" style="color:#fb7185;">🛑 ۲. توقف توپ با دست / ترمز</div>
+              <div class="exp-card-sub">وارد کردن نیروی مخالف و ایستادن توپ</div>
+            </button>
+          </div>
+        `;
+      } else if (idx === 2) {
+        box.innerHTML = `
+          <div class="exp-grid-2">
+            <button type="button" class="exp-card-btn" onclick="doStage3Faster()">
+              <div class="exp-card-title" style="color:#fbbf24;">⚡ تند شدن سرعت توپ</div>
+              <div class="exp-card-sub">ضربه هم‌جهت با حرکت توپ</div>
+            </button>
+            <button type="button" class="exp-card-btn" onclick="doStage3Slower()">
+              <div class="exp-card-title" style="color:#38bdf8;">🐢 کند شدن سرعت توپ</div>
+              <div class="exp-card-sub">نیروی مخالف یا اصطکاک زمین</div>
+            </button>
+            <button type="button" class="exp-card-btn" onclick="doStage3Turn()">
+              <div class="exp-card-title" style="color:#c084fc;">↪️ تغییر جهت حرکت (راکت)</div>
+              <div class="exp-card-sub">انحراف مسیر توپ با ضربه جانبی</div>
+            </button>
+            <button type="button" class="exp-card-btn" onclick="doStage3Squash()">
+              <div class="exp-card-title" style="color:#f472b6;">🫧 تغییر شکل جسم نرم</div>
+              <div class="exp-card-sub">فشردن گوی انعطاف‌پذیر با دست</div>
+            </button>
+          </div>
+        `;
+      } else if (idx === 3) {
+        box.innerHTML = `
+          <div class="sub-panel" style="padding:12px; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; margin-bottom:4px;">
+              <span style="color:#38bdf8;">نیروی اول (نفر اول):</span>
+              <span id="s4-lbl1">۶۰ به راست</span>
+            </div>
+            <input id="s4-r1" class="range-bar" type="range" min="-100" max="100" step="10" value="60" oninput="previewNetStage4()" />
+
+            <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; margin:10px 0 4px;">
+              <span style="color:#fb7185;">نیروی دوم (نفر دوم):</span>
+              <span id="s4-lbl2">۴۰ به راست</span>
+            </div>
+            <input id="s4-r2" class="range-bar" type="range" min="-100" max="100" step="10" value="40" oninput="previewNetStage4()" />
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px;">
+            <button type="button" class="btn btn-ghost" style="font-size:11px; padding:8px;" onclick="presetStage4(60, 40)">➕ هم‌جهت</button>
+            <button type="button" class="btn btn-ghost" style="font-size:11px; padding:8px;" onclick="presetStage4(60, -60)">⚖️ خنثی (برابر)</button>
+            <button type="button" class="btn btn-ghost" style="font-size:11px; padding:8px;" onclick="presetStage4(-80, 30)">⚔️ مخالف نابرابر</button>
+          </div>
+
+          <div class="sub-panel" style="padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <div style="font-size:12px;">
+              <span style="color:#94a3b8;">نیروی خالص: </span>
+              <strong id="s4-net-out" style="color:#fbbf24;">۱۰۰ واحد به راست</strong>
+            </div>
+            <button type="button" class="btn btn-primary" style="padding:8px 14px; font-size:12px;" onclick="applyStage4NetForce()">
+              اعمال نیرو ⚽
+            </button>
+          </div>
+        `;
+      } else if (idx === 4) {
+        box.innerHTML = `
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px;">
+            <button type="button" class="btn btn-ghost" style="font-size:11px; padding:8px;" onclick="setPulleyWeights(100, 100)">۱۰۰g / ۱۰۰g</button>
+            <button type="button" class="btn btn-ghost" style="font-size:11px; padding:8px;" onclick="setPulleyWeights(400, 100)">۴۰۰g / ۱۰۰g</button>
+            <button type="button" class="btn btn-ghost" style="font-size:11px; padding:8px;" onclick="setPulleyWeights(200, 400)">۲۰۰g / ۴۰۰g</button>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+            <div class="sub-panel" style="padding:10px;">
+              <label style="display:block; font-size:11px; font-weight:800; color:#fbbf24; margin-bottom:4px;">وزنه کفه (۱) - گرم</label>
+              <input id="inp-w1" class="form-input" type="number" min="0" max="1000" step="50" value="400" oninput="syncPulleyInputs()" style="padding:8px 10px;" />
+            </div>
+            <div class="sub-panel" style="padding:10px;">
+              <label style="display:block; font-size:11px; font-weight:800; color:#38bdf8; margin-bottom:4px;">وزنه کفه (۲) - گرم</label>
+              <input id="inp-w2" class="form-input" type="number" min="0" max="1000" step="50" value="100" oninput="syncPulleyInputs()" style="padding:8px 10px;" />
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-emerald" style="flex:1;" onclick="releasePulleyCart()">
+              رها کردن چهارچرخه ▶️
+            </button>
+            <button type="button" class="btn btn-ghost" onclick="resetVisualScene()">
+              وسط میز 🎯
+            </button>
+          </div>
+        `;
+        syncPulleyInputs();
+      }
+    }
+
+    function doStage1Kick() {
+      sim.x = -0.65;
+      sim.y = 0;
+      sim.vx = 0.95;
+      sim.vy = 0;
+      sim.forceVec = 1;
+      sim.objType = 'ball';
+      setTelemetry('در حال حرکت به راست', '۶۰ واحد (هل دادن به راست)');
+      markExperimentDone(
+        0,
+        '⚽ شروع حرکت با هل دادن',
+        'توپ که در حالت سکون بود با وارد شدن نیروی ضربه شروع به حرکت کرد؛ تا وقتی نیرو وارد نشود جسم ساکن می‌ماند.'
+      );
+    }
+
+    function doStage1Pull() {
+      sim.x = 0.65;
+      sim.y = 0;
+      sim.vx = -0.9;
+      sim.vy = 0;
+      sim.forceVec = -1;
+      sim.objType = 'box';
+      setTelemetry('در حال کشیده شدن به چپ', '۵۵ واحد (کشیدن به چپ)');
+      markExperimentDone(
+        0,
+        '🪢 کشیدن جسم و اثر متقابل',
+        'نیروی کشیدن بر جعبه وارد شد و آن را به حرکت درآورد؛ نیرو همیشه اثر متقابل بین دو جسم است.'
+      );
+    }
+
+    function doStage2Launch() {
+      sim.x = -0.75;
+      sim.y = 0;
+      sim.vx = 1.05;
+      sim.vy = 0;
+      sim.forceVec = 1;
+      sim.objType = 'ball';
+      setTelemetry('توپ در حال حرکت است', 'نیروی حرکت اولیه');
+      setOutcome('▶️ توپ در حال حرکت', 'توپ به حرکت درآمد! حالا دکمه «۲. توقف توپ با دست / ترمز» را بزنید تا اثر توقف نیرو را ببینید.');
+    }
+
+    function doStage2Stop() {
+      sim.vx = 0;
+      sim.vy = 0;
+      sim.forceVec = -1;
+      sim.spawnBurst(sim.x, sim.y, '#fb7185');
+      setTelemetry('متوقف شد (سرعت صفر)', 'نیروی مخالف توقف‌کننده');
+      markExperimentDone(
+        1,
+        '🛑 توقف جسم در حال حرکت',
+        'نیروی مخالف (مانند دست دروازه‌بان یا ترمز) در برابر حرکت توپ قرار گرفت و باعث توقف کامل آن شد.'
+      );
+    }
+
+    function doStage3Faster() {
+      sim.x = -0.78;
+      sim.y = 0;
+      sim.vx = 1.65;
+      sim.vy = 0;
+      sim.forceVec = 1;
+      sim.objType = 'ball';
+      setTelemetry('حرکت بسیار تند', 'نیروی هم‌جهت با حرکت');
+      markExperimentDone(
+        2,
+        '⚡ تند شدن سرعت حرکت',
+        'وقتی به جسم در حال حرکت نیرویی در همان جهت حرکت وارد می‌شود، سرعت آن بیشتر و تندتر می‌شود.'
+      );
+    }
+
+    function doStage3Slower() {
+      sim.vx = 0.28;
+      sim.vy = 0;
+      sim.forceVec = -0.6;
+      sim.objType = 'ball';
+      setTelemetry('حرکت کند شده', 'نیروی مخالف / اصطکاک');
+      markExperimentDone(
+        2,
+        '🐢 کند شدن سرعت حرکت',
+        'نیروی مخالف یا اصطکاک سطح باعث کاهش سرعت توپ و کند شدن حرکت آن شد.'
+      );
+    }
+
+    function doStage3Turn() {
+      sim.x = -0.2;
+      sim.y = 0.35;
+      sim.vx = 0.85;
+      sim.vy = -0.75;
+      sim.forceVec = 1;
+      sim.objType = 'ball';
+      sim.spawnBurst(sim.x, sim.y, '#c084fc');
+      setTelemetry('تغییر مسیر و جهت', 'ضربه زاویه‌دار راکت');
+      markExperimentDone(
+        2,
+        '↪️ تغییر جهت حرکت جسم',
+        'ضربه نیرو از زاویه دیگر باعث تغییر جهت حرکت توپ شد (مانند ضربه راکت به توپ تنیس).'
+      );
+    }
+
+    function doStage3Squash() {
+      sim.objType = 'soft';
+      sim.vx = 0;
+      sim.vy = 0;
+      sim.squash = 0.52;
+      sim.spawnBurst(0, 0, '#f472b6');
+      setTelemetry('تغییر شکل گوی نرم', 'نیروی فشاری');
+      markExperimentDone(
+        2,
+        '🫧 تغییر شکل جسم بر اثر نیرو',
+        'فشردن گوی نرم یا خمیر نشان می‌دهد که وارد کردن نیرو می‌تواند شکل جسم را نیز تغییر دهد.'
+      );
+    }
+
+    function presetStage4(v1, v2) {
+      document.getElementById('s4-r1').value = v1;
+      document.getElementById('s4-r2').value = v2;
+      previewNetStage4();
+    }
+
+    function previewNetStage4() {
+      const f1 = Number(document.getElementById('s4-r1').value);
+      const f2 = Number(document.getElementById('s4-r2').value);
+      const net = f1 + f2;
+      document.getElementById('s4-lbl1').textContent = `${toPersianDigits(Math.abs(f1))} ${f1 >= 0 ? 'راست' : 'چپ'}`;
+      document.getElementById('s4-lbl2').textContent = `${toPersianDigits(Math.abs(f2))} ${f2 >= 0 ? 'راست' : 'چپ'}`;
+      document.getElementById('s4-net-out').textContent =
+        net === 0 ? '۰ واحد (خنثی و متوازن)' : `${toPersianDigits(Math.abs(net))} واحد به ${net > 0 ? 'راست' : 'چپ'}`;
+    }
+
+    function applyStage4NetForce() {
+      const f1 = Number(document.getElementById('s4-r1').value);
+      const f2 = Number(document.getElementById('s4-r2').value);
+      const net = f1 + f2;
+
+      sim.objType = 'ball';
+      sim.x = 0;
+      sim.y = 0;
+      sim.vx = (net / 100) * 1.35;
+      sim.vy = 0;
+      sim.f1 = f1;
+      sim.f2 = f2;
+
+      if (net === 0) {
+        setTelemetry('ساکن (نیروها خنثی شدند)', '۰ واحد (تعادل)');
+        markExperimentDone(
+          3,
+          '⚖️ خنثی شدن نیروهای مخالف برابر',
+          'دو نیروی برابر در دو جهت مخالف اثر همدیگر را خنثی کردند و نیروی خالص صفر شد؛ در نتیجه جسم حرکت نکرد.'
+        );
+      } else {
+        const dir = net > 0 ? 'راست' : 'چپ';
+        setTelemetry(`حرکت به سمت ${dir}`, `${toPersianDigits(Math.abs(net))} واحد به ${dir}`);
+        markExperimentDone(
+          3,
+          `🎯 حرکت در جهت نیروی خالص (${dir})`,
+          `برآیند دو نیرو برابر ${toPersianDigits(Math.abs(net))} واحد به سمت ${dir} شد و توپ در جهت نیروی بزرگ‌تر به حرکت درآمد.`
+        );
+      }
+    }
+
+    function setPulleyWeights(w1, w2) {
+      document.getElementById('inp-w1').value = w1;
+      document.getElementById('inp-w2').value = w2;
+      syncPulleyInputs();
+      resetVisualScene();
+    }
+
+    function syncPulleyInputs() {
+      sim.w1 = Math.max(0, Number(document.getElementById('inp-w1').value) || 0);
+      sim.w2 = Math.max(0, Number(document.getElementById('inp-w2').value) || 0);
+    }
+
+    function releasePulleyCart() {
+      sim.cartReleased = true;
+      if (sim.w1 === sim.w2) {
+        sim.cartVx = 0;
+        setTelemetry('چهارچرخه ثابت ماند', `وزنه‌های برابر (${toPersianDigits(sim.w1)}g)`);
+        markExperimentDone(
+          4,
+          '⚖️ ثابت ماندن چهارچرخه در وزنه‌های برابر',
+          `در هر دو کفه وزنه ${toPersianDigits(sim.w1)} گرمی قرار دارد؛ دو نیروی مخالف مساوی اثر هم را خنثی کردند و چهارچرخه حرکت نکرد.`
+        );
+      } else if (sim.w1 > sim.w2) {
+        sim.cartVx = -Math.min(0.85, (sim.w1 - sim.w2) / 420);
+        setTelemetry('حرکت به سمت کفه (۱)', `کفه ۱ سنگین‌تر (${toPersianDigits(sim.w1)}g)`);
+        markExperimentDone(
+          4,
+          '⬅️ حرکت چهارچرخه به سمت کفه (۱)',
+          `وزنه کفه (۱) از کفه (۲) سنگین‌تر است؛ بنابراین نیروی خالص به سمت چپ است و چهارچرخه به سمت کفه (۱) حرکت می‌کند.`
+        );
+      } else {
+        sim.cartVx = Math.min(0.85, (sim.w2 - sim.w1) / 420);
+        setTelemetry('حرکت به سمت کفه (۲)', `کفه ۲ سنگین‌تر (${toPersianDigits(sim.w2)}g)`);
+        markExperimentDone(
+          4,
+          '➡️ حرکت چهارچرخه به سمت کفه (۲)',
+          `وزنه کفه (۲) از کفه (۱) سنگین‌تر است؛ بنابراین نیروی خالص به سمت راست است و چهارچرخه به سمت کفه (۲) حرکت می‌کند.`
+        );
+      }
+    }
+
+    /* =========================================================================
+       6. POST-EXPERIMENT QUESTIONS (LOCKED UNTIL EXPERIMENT IS PERFORMED)
+       ========================================================================= */
+    function renderStageQuestions(idx) {
+      const st = STAGES_DB[idx];
+      const expDone = Boolean(appState.expCompleted[idx]);
+
+      const pill = document.getElementById('exp-done-pill');
+      if (expDone) {
+        pill.textContent = '✅ آزمایش انجام شد';
+        pill.style.background = 'rgba(16, 185, 129, 0.22)';
+        pill.style.color = '#6ee7b7';
+      } else {
+        pill.textContent = 'آزمایش انجام نشده';
+        pill.style.background = 'rgba(255, 255, 255, 0.08)';
+        pill.style.color = '#cbd5e1';
+      }
+
+      const answeredCount = st.questions.filter(q => Boolean(appState.gradedQuestions[q.id])).length;
+      document.getElementById('q-progress-lbl').textContent =
+        `${toPersianDigits(answeredCount)} از ${toPersianDigits(st.questions.length)} ثبت‌شده`;
+
+      const lockedEl = document.getElementById('q-locked-msg');
+      const listEl = document.getElementById('q-unlocked-list');
+
+      if (!expDone) {
+        lockedEl.classList.remove('hidden');
+        listEl.classList.add('hidden');
+        return;
+      }
+
+      lockedEl.classList.add('hidden');
+      listEl.classList.remove('hidden');
+      listEl.innerHTML = '';
+
+      st.questions.forEach((qObj, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'sub-panel';
+        card.style.padding = '13px';
+
+        const qTitle = document.createElement('div');
+        qTitle.style.cssText = 'font-size:13px; font-weight:900; margin-bottom:9px; color:#fff;';
+        qTitle.textContent = `${toPersianDigits(qIdx + 1)}) ${qObj.q}`;
+        card.appendChild(qTitle);
+
+        const graded = appState.gradedQuestions[qObj.id];
+        const chosenNow = appState.selectedChoice[qObj.id];
+
+        qObj.opts.forEach((optText, oIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'q-option-btn';
+
+          if (graded) {
+            btn.disabled = true;
+            if (oIdx === qObj.ans) btn.classList.add('correct');
+            else if (oIdx === graded.chosen && !graded.ok) btn.classList.add('wrong');
+          } else {
+            if (chosenNow === oIdx) btn.classList.add('selected');
+            btn.addEventListener('click', () => {
+              // Selecting only highlights option; NO points until submit button is clicked
+              appState.selectedChoice[qObj.id] = oIdx;
+              renderStageQuestions(idx);
+            });
+          }
+
+          btn.textContent = optText;
+          card.appendChild(btn);
+        });
+
+        if (!graded) {
+          const subBtn = document.createElement('button');
+          subBtn.type = 'button';
+          subBtn.className = 'btn btn-primary';
+          subBtn.style.cssText = 'width:100%; padding:9px; font-size:12px; margin-top:4px;';
+          subBtn.textContent = `ثبت پاسخ و دریافت امتیاز (+${toPersianDigits(qObj.pts)})`;
+          subBtn.addEventListener('click', () => {
+            const pick = appState.selectedChoice[qObj.id];
+            if (pick === undefined) {
+              showToast('ابتدا یکی از گزینه‌ها را انتخاب کنید.', 'warning');
+              return;
+            }
+            const ok = pick === qObj.ans;
+            appState.gradedQuestions[qObj.id] = { chosen: pick, ok };
+            if (ok) {
+              appState.rightCount += 1;
+              awardOneTimePoints(qObj.pts, 'پاسخ صحیح به سوال مرحله');
+            } else {
+              appState.wrongCount += 1;
+              showToast('پاسخ نادرست بود؛ توضیح علمی را زیر سوال بخوانید.', 'error');
+            }
+            renderStageQuestions(idx);
+          });
+          card.appendChild(subBtn);
+        } else {
+          const exp = document.createElement('div');
+          exp.style.cssText = graded.ok
+            ? 'margin-top:6px; padding:9px 11px; border-radius:11px; font-size:12px; background:rgba(16,185,129,0.16); border:1px solid rgba(52,211,153,0.35); color:#a7f3d0;'
+            : 'margin-top:6px; padding:9px 11px; border-radius:11px; font-size:12px; background:rgba(244,63,94,0.16); border:1px solid rgba(251,113,133,0.35); color:#fecdd3;';
+          exp.textContent = (graded.ok ? '✅ آفرین! ' : '❌ توضیح علمی: ') + qObj.why;
+          card.appendChild(exp);
+        }
+
+        listEl.appendChild(card);
+      });
+    }
+
+    function handleNextStage() {
+      const idx = appState.stageIdx;
+      if (!appState.expCompleted[idx]) {
+        showToast('ابتدا آزمایش این مرحله را انجام دهید تا بتوانید به مرحله بعدی بروید.', 'warning');
+        return;
+      }
+      if (idx < STAGES_DB.length - 1) {
+        loadStage(idx + 1);
+      } else {
+        openReportModal();
+      }
+    }
+
+    /* =========================================================================
+       7. SELF-CONTAINED 3D-PROJECTED HTML5 CANVAS PHYSICS RENDERER
+       (GUARANTEED TO WORK OFFLINE & ON ALL ANDROID/PC BROWSERS)
+       ========================================================================= */
+    const sim = {
+      canvas: null,
+      ctx: null,
+      mode: 'ball',
+      objType: 'ball',
+      tilt: 0.68,
+      x: 0,
+      y: 0,
+      vx: 0,
+      vy: 0,
+      spin: 0,
+      squash: 1,
+      forceVec: 0,
+      f1: 60,
+      f2: 40,
+      w1: 400,
+      w2: 100,
+      cartX: 0,
+      cartVx: 0,
+      cartReleased: false,
+      particles: [],
+      lastTime: 0,
+      running: false,
+      spawnBurst(nx, ny, color) {
+        for (let i = 0; i < 16; i++) {
+          const ang = (Math.PI * 2 * i) / 16;
+          const spd = 40 + Math.random() * 80;
+          this.particles.push({
+            nx,
+            ny,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            life: 1,
+            color
+          });
+        }
+      }
+    };
+
+    function initPhysicsCanvas() {
+      const canvas = document.getElementById('physics-canvas');
+      sim.canvas = canvas;
+      sim.ctx = canvas.getContext('2d');
+      resizePhysicsCanvas();
+      window.addEventListener('resize', resizePhysicsCanvas);
+      if (!sim.running) {
+        sim.running = true;
+        sim.lastTime = performance.now();
+        requestAnimationFrame(renderPhysicsLoop);
+      }
+    }
+
+    function resizePhysicsCanvas() {
+      const shell = document.getElementById('viewport-shell');
+      if (!shell || !sim.canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(shell.clientWidth, 280);
+      const h = Math.max(shell.clientHeight, 240);
+      sim.canvas.width = w * dpr;
+      sim.canvas.height = h * dpr;
+      sim.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function toggleCameraTilt() {
+      sim.tilt = sim.tilt > 0.8 ? 0.58 : (sim.tilt > 0.62 ? 0.92 : 0.68);
+      showToast('زاویه دید سه‌بعدی تغییر کرد.', 'info');
+    }
+
+    function resetVisualScene() {
+      sim.x = 0;
+      sim.y = 0;
+      sim.vx = 0;
+      sim.vy = 0;
+      sim.squash = 1;
+      sim.forceVec = 0;
+      sim.cartX = 0;
+      sim.cartVx = 0;
+      sim.cartReleased = false;
+      setTelemetry('ساکن در مرکز', '۰ واحد');
+    }
+
+    function drawForceArrow(ctx, x1, y1, x2, y2, color, label) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const len = Math.hypot(dx, dy);
+      if (len < 6) return;
+      const ang = Math.atan2(dy, dx);
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      const head = 11;
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(ang - 0.45), y2 - head * Math.sin(ang - 0.45));
+      ctx.lineTo(x2 - head * Math.cos(ang + 0.45), y2 - head * Math.sin(ang + 0.45));
+      ctx.closePath();
+      ctx.fill();
+
+      if (label) {
+        ctx.font = 'bold 11px Tahoma, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, (x1 + x2) / 2, Math.min(y1, y2) - 10);
+      }
+      ctx.restore();
+    }
+
+    function renderPhysicsLoop(now) {
+      requestAnimationFrame(renderPhysicsLoop);
+      const dt = Math.min((now - sim.lastTime) / 1000, 0.05);
+      sim.lastTime = now;
+
+      const shell = document.getElementById('viewport-shell');
+      const w = shell.clientWidth || 340;
+      const h = shell.clientHeight || 300;
+      const ctx = sim.ctx;
+      if (!ctx) return;
+
+      // Update physics
+      if (sim.mode !== 'pulley') {
+        sim.x += sim.vx * dt;
+        sim.y += sim.vy * dt;
+        sim.vx *= Math.pow(0.72, dt);
+        sim.vy *= Math.pow(0.72, dt);
+        sim.spin += sim.vx * dt * 4;
+        sim.x = Math.max(-0.82, Math.min(0.82, sim.x));
+        sim.y = Math.max(-0.68, Math.min(0.68, sim.y));
+        sim.squash += (1 - sim.squash) * dt * 4.5;
+      } else if (sim.cartReleased) {
+        sim.cartX = Math.max(-0.68, Math.min(0.68, sim.cartX + sim.cartVx * dt));
+      }
+
+      // Clear background
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w / 2;
+      const cy = h * 0.54;
+
+      if (sim.mode === 'pulley') {
+        // Draw 3D-shaded Table + 2 Pulleys + 4-Wheel Cart + Pans 1 & 2
+        const tableW = Math.min(w * 0.72, 420);
+        const tableH = 18;
+        const tx = cx - tableW / 2;
+        const ty = h * 0.46;
+
+        // Table legs
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(tx + 18, ty + tableH, 12, h * 0.34);
+        ctx.fillRect(tx + tableW - 30, ty + tableH, 12, h * 0.34);
+
+        // Table top with 3D bevel
+        const tGrad = ctx.createLinearGradient(tx, ty - 14, tx, ty + tableH);
+        tGrad.addColorStop(0, '#d97706');
+        tGrad.addColorStop(0.4, '#b45309');
+        tGrad.addColorStop(1, '#78350f');
+        ctx.fillStyle = tGrad;
+        ctx.beginPath();
+        ctx.roundRect(tx, ty, tableW, tableH, 6);
+        ctx.fill();
+
+        // Center dashed line on table
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(cx, ty - 12);
+        ctx.lineTo(cx, ty + tableH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Pulleys on edges
+        const pLeftX = tx - 6;
+        const pRightX = tx + tableW + 6;
+        const pY = ty - 6;
+        [pLeftX, pRightX].forEach(px => {
+          ctx.fillStyle = '#cbd5e1';
+          ctx.beginPath();
+          ctx.arc(px, pY, 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#334155';
+          ctx.beginPath();
+          ctx.arc(px, pY, 3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 4-wheel Cart
+        const cartScreenX = cx + sim.cartX * (tableW * 0.36);
+        const cartW = 64;
+        const cartH = 24;
+        const cartY = ty - cartH - 8;
+
+        // Strings from cart over pulleys to pans
+        const pan1Y = ty + 62 - sim.cartX * 36;
+        const pan2Y = ty + 62 + sim.cartX * 36;
+
+        ctx.strokeStyle = '#f8fafc';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cartScreenX - cartW / 2, cartY + 12);
+        ctx.lineTo(pLeftX, pY - 6);
+        ctx.lineTo(pLeftX - 4, pan1Y);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(cartScreenX + cartW / 2, cartY + 12);
+        ctx.lineTo(pRightX, pY - 6);
+        ctx.lineTo(pRightX + 4, pan2Y);
+        ctx.stroke();
+
+        // Cart body
+        const cGrad = ctx.createLinearGradient(cartScreenX, cartY, cartScreenX, cartY + cartH);
+        cGrad.addColorStop(0, '#38bdf8');
+        cGrad.addColorStop(1, '#0284c7');
+        ctx.fillStyle = cGrad;
+        ctx.beginPath();
+        ctx.roundRect(cartScreenX - cartW / 2, cartY, cartW, cartH, 6);
+        ctx.fill();
+
+        // Wheels
+        [-18, 18].forEach(wx => {
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.arc(cartScreenX + wx, ty - 5, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#94a3b8';
+          ctx.beginPath();
+          ctx.arc(cartScreenX + wx, ty - 5, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Pan 1 (Left) & Pan 2 (Right)
+        const drawPan = (px, py, weight, color, lbl) => {
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(px - 18, py);
+          ctx.lineTo(px + 18, py);
+          ctx.lineTo(px + 13, py + 18);
+          ctx.lineTo(px - 13, py + 18);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 11px Tahoma, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${lbl}: ${toPersianDigits(weight)}g`, px, py + 32);
+        };
+
+        drawPan(pLeftX - 4, pan1Y, sim.w1, '#fbbf24', 'کفه ۱');
+        drawPan(pRightX + 4, pan2Y, sim.w2, '#60a5fa', 'کفه ۲');
+
+      } else {
+        // 3D-Projected Arena Disc + Perspective Grid
+        const rx = Math.min(w * 0.43, 250);
+        const ry = rx * sim.tilt;
+
+        const floorGrad = ctx.createRadialGradient(cx, cy, 10, cx, cy, rx);
+        floorGrad.addColorStop(0, '#1e293b');
+        floorGrad.addColorStop(1, '#0b1120');
+        ctx.fillStyle = floorGrad;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(99, 102, 241, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Perspective grid lines
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+        ctx.lineWidth = 1;
+        for (let i = -2; i <= 2; i++) {
+          ctx.beginPath();
+          ctx.moveTo(cx + (i * rx) / 3, cy - ry * 0.85);
+          ctx.lineTo(cx + (i * rx) / 3, cy + ry * 0.85);
+          ctx.stroke();
+        }
+
+        const bx = cx + sim.x * (rx * 0.78);
+        const by = cy + sim.y * (ry * 0.72);
+        const radius = 26;
+
+        // Ground shadow
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
+        ctx.beginPath();
+        ctx.ellipse(bx, by + radius * 0.85, radius * 0.95, radius * 0.34, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (sim.objType === 'box') {
+          // 3D-shaded crate
+          ctx.save();
+          ctx.translate(bx, by);
+          ctx.fillStyle = '#d97706';
+          ctx.fillRect(-24, -22, 48, 44);
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath();
+          ctx.moveTo(-24, -22);
+          ctx.lineTo(-14, -32);
+          ctx.lineTo(34, -32);
+          ctx.lineTo(24, -22);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        } else if (sim.objType === 'soft') {
+          // Deformable 3D sphere
+          ctx.save();
+          ctx.translate(bx, by);
+          ctx.scale(1.22 - (sim.squash - 1) * 0.4, sim.squash);
+          const sGrad = ctx.createRadialGradient(-8, -10, 3, 0, 0, radius);
+          sGrad.addColorStop(0, '#f5d0fe');
+          sGrad.addColorStop(0.45, '#e879f9');
+          sGrad.addColorStop(1, '#86198f');
+          ctx.fillStyle = sGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else {
+          // 3D-shaded rotating soccer/physics sphere
+          ctx.save();
+          ctx.translate(bx, by);
+          const bGrad = ctx.createRadialGradient(-9, -10, 3, 0, 0, radius);
+          bGrad.addColorStop(0, '#fef08a');
+          bGrad.addColorStop(0.45, '#f59e0b');
+          bGrad.addColorStop(1, '#9a3412');
+          ctx.fillStyle = bGrad;
+          ctx.beginPath();
+          ctx.arc(0, 0, radius, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Rotating seam ring for motion visibility
+          ctx.rotate(sim.spin);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, radius * 0.85, radius * 0.32, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Draw Net Force / Applied Force Vectors
+        if (appState.stageIdx === 3) {
+          drawForceArrow(ctx, bx, by - 12, bx + sim.f1 * 0.9, by - 12, '#38bdf8', 'نیروی ۱');
+          drawForceArrow(ctx, bx, by + 12, bx + sim.f2 * 0.9, by + 12, '#fb7185', 'نیروی ۲');
+        } else if (Math.abs(sim.vx) > 0.08 || Math.abs(sim.vy) > 0.08) {
+          drawForceArrow(ctx, bx, by, bx + sim.vx * 65, by + sim.vy * 65, '#34d399', 'جهت نیرو');
+        }
+      }
+
+      // Render burst particles
+      for (let i = sim.particles.length - 1; i >= 0; i--) {
+        const p = sim.particles[i];
+        p.life -= dt * 2.2;
+        if (p.life <= 0) {
+          sim.particles.splice(i, 1);
+          continue;
+        }
+        const px = cx + p.nx * 160 + p.vx * (1 - p.life);
+        const py = cy + p.ny * 110 + p.vy * (1 - p.life);
+        ctx.globalAlpha = p.life;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(px, py, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    /* =========================================================================
+       8. TEACHER REPORT, WINNER TITLE & PERSISTENT LEADERBOARD
+       ========================================================================= */
+    function computeAccuracy() {
+      const tot = appState.rightCount + appState.wrongCount;
+      return tot ? Math.round((appState.rightCount / tot) * 100) : 0;
+    }
+
+    function generateTeacherReport() {
+      const badge = getChampionBadge(appState.score);
+      const acc = computeAccuracy();
+      const doneCount = Object.values(appState.expCompleted).filter(Boolean).length;
+      return [
+        '📊 کارنامه نهایی بازی آموزشی علوم (فصل نیرو)',
+        '==========================================',
+        `👤 نام دانش‌آموز: ${appState.name}`,
+        `🏫 پایه و گروه: ${appState.grade} — ${appState.group}`,
+        `🏆 امتیاز کل: ${appState.score}`,
+        `🎖️ عنوان کسب‌شده: ${badge.title}`,
+        `🧪 مراحل آزمایش تکمیل‌شده: ${doneCount} از ${STAGES_DB.length}`,
+        `✅ پاسخ درست: ${appState.rightCount} | پاسخ نادرست: ${appState.wrongCount} (دقت ${acc}٪)`,
+        `🕒 زمان ثبت: ${new Date().toLocaleString('fa-IR')}`
+      ].join('\n');
+    }
+
+    function openReportModal() {
+      const badge = getChampionBadge(appState.score);
+      const acc = computeAccuracy();
+      const reportText = generateTeacherReport();
+
+      document.getElementById('rep-trophy').textContent = badge.trophy;
+      document.getElementById('rep-winner-heading').textContent = `${badge.title} — ${appState.name}`;
+      document.getElementById('rep-winner-sub').textContent = `${appState.grade} • ${appState.group}`;
+      document.getElementById('rep-name').textContent = appState.name;
+      document.getElementById('rep-score').textContent = toPersianDigits(appState.score);
+      document.getElementById('rep-acc').textContent = `${toPersianDigits(acc)}٪`;
+      document.getElementById('rep-box').value = reportText;
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        saved.push({
+          name: appState.name,
+          grade: appState.grade,
+          group: appState.group,
+          avatar: appState.avatar,
+          score: appState.score,
+          title: badge.title,
+          acc
+        });
+        saved.sort((a, b) => b.score - a.score);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved.slice(0, 60)));
+        updateArchiveCount();
+      } catch (e) {}
+
+      document.getElementById('modal-report').classList.remove('hidden');
+    }
+
+    function closeReportModal() {
+      document.getElementById('modal-report').classList.add('hidden');
+    }
+
+    function copyReportToClipboard() {
+      const box = document.getElementById('rep-box');
+      box.select();
+      try {
+        document.execCommand('copy');
+        showToast('گزارش کپی شد! می‌توانید در گروه یا پیام‌رسان برای معلم بفرستید.', 'success');
+      } catch (e) {
+        showToast('متن داخل کادر را انتخاب و کپی کنید.', 'info');
+      }
+    }
+
+    function downloadReportFile() {
+      const blob = new Blob([generateTeacherReport()], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `کارنامه_نیرو_${appState.name || 'دانش_آموز'}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('فایل کارنامه دانلود شد.', 'success');
+    }
+
+    function updateArchiveCount() {
+      try {
+        const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        document.getElementById('archive-count').textContent = toPersianDigits(list.length);
+      } catch (e) {}
+    }
+
+    function openArchiveModal() {
+      const wrap = document.getElementById('archive-list-wrap');
+      wrap.innerHTML = '';
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) {}
+
+      if (!list.length) {
+        wrap.innerHTML = '<div style="text-align:center; padding:24px; font-size:13px; color:#94a3b8;">هنوز کارنامه‌ای ثبت نشده است.</div>';
+      } else {
+        list.forEach((item, i) => {
+          const row = document.createElement('div');
+          row.className = 'sub-panel';
+          row.style.cssText = 'padding:10px 12px; display:flex; align-items:center; justify-content:space-between; gap:8px;';
+          row.innerHTML = `
+            <div>
+              <div style="font-size:13px; font-weight:900;">${i === 0 ? '👑 ' : ''}${item.avatar || '🌟'} ${item.name}</div>
+              <div style="font-size:11px; color:#94a3b8;">${item.grade} • ${item.group} • ${item.title} (دقت ${toPersianDigits(item.acc || 0)}٪)</div>
+            </div>
+            <div style="font-size:14px; font-weight:900; color:#fbbf24;">${toPersianDigits(item.score)} امتیاز</div>
+          `;
+          wrap.appendChild(row);
+        });
+      }
+
+      document.getElementById('modal-archive').classList.remove('hidden');
+    }
+
+    function closeArchiveModal() {
+      document.getElementById('modal-archive').classList.add('hidden');
+    }
+
+    function clearSavedReports() {
+      localStorage.removeItem(STORAGE_KEY);
+      updateArchiveCount();
+      openArchiveModal();
+      showToast('فهرست کارنامه‌ها پاک شد.', 'info');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      bindAvatarButtons();
+      updateArchiveCount();
+    });
+  </script>
+</body>
+</html>
